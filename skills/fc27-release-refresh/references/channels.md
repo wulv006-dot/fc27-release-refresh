@@ -20,12 +20,18 @@ For a public-only pass, record current edition, platform, availability, listed p
 ~~~sh
 python -B scripts/channels.py examples/demo.json --signals examples/signals.json --previous examples/previous.json
 python -B scripts/channels.py examples/demo.json --team seo --format csv
-python -B scripts/channels.py examples/demo.json --signals examples/signals.json --team ads --ads-hours 36 --format csv
+python -B scripts/channels.py examples/demo.json --signals examples/signals.json --team ads --ads-hours 36 --top 3 --format csv
 ~~~
 
 Use your own files together. Both extra files are optional. Omit `--previous` if no earlier catalog is comparable. Never reuse old traffic or ad results for a renewed pack. Omit `--signals` for an initial research list. Without channel evidence the tool will not identify a paid winner or propose a new ad test.
 
 The default JSON contains both teams under each platform. Values in arrays such as `alerts` and `members` are separated by vertical bars in CSV. CSV has one row per platform, offer and team. Use `--team seo` or `--team ads` for a single team. One team's export excludes the other's metrics. Catalog aggregates, aliases and pricing can still be confidential. Review the fields before sharing. Keep input, mappings and exports outside the checkout.
+
+### Daily picks and release checks
+
+For a daily queue use `--top 3`. The number applies to routine picks in **each** platform, team, group and kind. All alerts still appear. An alert on a held offer uses no routine slot. The report preserves each original rank, so a shortlist may have gaps or more than three rows. Silent holds stay in the full report. A research row needs a positive signal such as buyers, usage, a vote, same-order purchases, search impressions, ad spend or clicks, or a new or reissued offer. Zeroes and missing values do not fill the list.
+
+For a full review omit `--top`. Read every hold and check the `new` and `reissued` rows from a comparable previous snapshot. Inspect combinations with member demand but no observed bundle buyers. A new option can fall outside a short daily queue even when it deserves a test.
 
 ## Optional signals
 
@@ -38,12 +44,13 @@ Use [signals.json](../examples/signals.json) as a template. The four header valu
 | Pack | `round` for the current issue |
 | Bundle | `members` with exactly the same edition IDs in any order |
 
-Omit unknown fields in the signal file. Zero means observed zero. Use the same integer count limits and alias rules as the catalog. Provide no links, personal data, account IDs or free-form text.
+Omit unknown fields in the signal file. Zero means observed zero. The `member_orders` column appears in CSV only when at least one exported row provides that field. Use the same integer count limits and alias rules as the catalog. Provide no links, personal data, account IDs or free-form text.
 
 | Optional field | Meaning |
 | --- | --- |
 | `available` | Boolean for the exact item. False also excludes dependent bundles or variants. True cannot clear a catalog hold. |
 | `votes` | Positive community votes on this exact edition in a comparable window. Do not paste a percentage here. |
+| `member_orders` | Bundles only. Distinct paid orders containing at least two different member editions as standalone items on this platform in this window. Exclude orders containing the bundle. Count each qualifying order once per candidate. |
 | `seo.topic` | Stable alias for a query cluster. Reuse only for genuinely shared search intent. |
 | `seo.intent` | `buy`, `compare` or `guide` |
 | `seo.page` | `current`, `stale`, `missing` or `wrong` for the intended destination |
@@ -77,7 +84,9 @@ Filter by platform, team, group and kind. Use `rank_in_kind` to select the first
 | `research` | Verify search intent, eligibility, cost, landing, attribution or incremental value before committing resources. |
 | `hold` | Leave the paid shortlist. Use `checks` to identify the blocker. |
 
-Rows with alerts appear first. Within each group, paid focus uses total attributed contribution after spend. Paid maintenance uses current spend. Search uses impressions. Ties use the catalog conversion lower bound, buyers, the research signal below, votes, usage and alias. Read each team's evidence separately. Missing inputs cannot establish a win.
+Rows with alerts appear first. Within each group, paid focus uses total attributed contribution after spend. Paid maintenance uses current spend. Search uses impressions. Ties use the catalog conversion lower bound, buyers, the research signals below, votes, usage and alias. Read each team's evidence separately. Missing inputs cannot establish a win.
+
+For bundle research, `member_orders` breaks ties after direct purchase evidence. Keep unknown values absent. A buyer who picks two of five members may want only those two. Check the actual pair and how it fits the formation. Compare similarly sized offers since larger groups allow more pairs. An order may support several candidates, so never sum these counts across rows. They cannot establish bundle sales, profit or a winning ad.
 
 When the team has only public observations, use the catalog's `usage_pct` and price for the **same** edition. The optional `usage_roles` list names slots where a tradeable card has an above-median listed price and a positive usage share at or above the median. Each comparison needs at least three eligible, priced editions with measured usage on the same platform and slot. Exclude known unavailable offers. Use consistent slot labels and a comparable source. A selection of already popular cards describes only that selection. The flag breaks research ties after search and store evidence. It never establishes paid demand or overrides a loss.
 
@@ -99,4 +108,4 @@ When the team has only public observations, use the catalog's `usage_pct` and pr
 
 ### What the example should show
 
-The fictional `cedar-flex` needs a search refresh and has 28.30 credits of observed contribution after ads in the north. The south has no matching channel data. `spark-reward` can support a guide, while the separate `spark-trade` has a paid loss. `spark-plus` stays alongside its base. `bridge` raises basket value but needs an incremental value check. `trio` is a candidate for a paid test. `sunrise` is at cutoff and `fog` is missing from the new catalog.
+The fictional `cedar-flex` needs a search refresh and has 28.30 credits of observed contribution after ads in the north. The south has no matching channel data. `spark-reward` can support a guide, while the separate `spark-trade` has a paid loss. `spark-plus` stays alongside its base. `bridge` raises basket value but needs an incremental value check. `trio` has five bundle buyers and four separate orders with multiple members. Keep those numbers separate. It qualifies for a paid test on its own evidence. `sunrise` is at cutoff and `fog` is missing from the new catalog.

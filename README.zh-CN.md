@@ -48,6 +48,8 @@ python skills/fc27-release-refresh/scripts/review.py skills/fc27-release-refresh
 
 > 用 $fc27-release-refresh 筛这份公开榜单。没有订单和投放数据。先比较同位置、相近价位的可交易版本，把免费奖励和对应 SBC 分开，按团队给出最值得核实的候选和缺失证据。
 
+> 用 $fc27-release-refresh 出两份今日短名单，每个平台、每个行动组、每个品类最多 3 款，提醒全留。大版本再从完整清单单列新上架、换期和有成员同购但还没卖出整包的组合。
+
 | 团队 | 先看什么 | 样例中的判断 |
 | --- | --- | --- |
 | SEO | 搜索意图、已有页面、查询曝光、精确版本和剩余有效期 | `cedar-flex` 值得刷新旧页。不可交易的 `spark-reward` 可做获取攻略。 |
@@ -61,8 +63,11 @@ python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-re
 python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-refresh/examples/demo.json --signals skills/fc27-release-refresh/examples/signals.json --previous skills/fc27-release-refresh/examples/previous.json --team ads --format csv
 ~~~
 
+在任一命令末尾加 `--top 3` 可取得日常短名单。每个团队按平台、行动组和品类分别取最多 3 条常规项。所有提醒额外保留，顺位沿用全量表。没有线索的旧商品不会用来凑调研名额。大版本检查请去掉上限，结合前次快照单看新品和换期款。
+
 先看 `alerts`，即使暂不推广也可能要处理错链或亏损。再按 `platform`、`group` 和 `kind` 筛选，`rank_in_kind` 是组内顺位。`focus` 是重点，`maintain` 是维护或纠错，`test` 是小测，`research` 是补证，`hold` 暂不推广。即便只看前几名，也请检查全部到期和错链。销售证据、广告归因和搜索表现分开看。
 
+- 组合可选填 `member_orders`。同一平台、同一时段内，一笔实付订单单独购买至少两名不同成员的对应版本，且未买这个整包，给该组合计 1 次。多个候选可能共用同一笔订单，不能累加。示例 `trio` 有 5 位整包买家，另有 4 笔成员同购。后者仅用于同等条件下安排调研，不能算到整包销量、广告订单或利润里。
 - `usage_roles` 标记同一平台和位置上，标价高于中位数、使用率为正且不低于中位数的可交易版本。至少需要三个可比版本。仅在其他证据相当时优先调研，不当作购买或广告盈利证据。
 - 有商品表就能开始。没有渠道数据时省略 `--signals` 及其路径，没有历史表时省略 `--previous` 及其路径。只有公开热度时先形成调查清单。不能把示例渠道数据套到真实商品上。
 - [渠道数据样例](skills/fc27-release-refresh/examples/signals.json)只用代号与聚合数。SEO 录入主题、意图、页面状态、展示和点击。Ads 录入落地页状态、点击、订单、花费、扣广告费前的总贡献和归因是否成熟。缺项留空时请省略该字段，未知成本不能填零。

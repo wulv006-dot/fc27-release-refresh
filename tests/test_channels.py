@@ -269,6 +269,124 @@ class TeamTests(unittest.TestCase):
         self.item("spark-trade", self.current)["usage_pct"] = None
         self.assertEqual(self.task("cedar-flex")["usage_roles"], [])
 
+    def test_top_keeps_all_alerts_and_adds_places_per_team_platform_group_and_kind(self):
+        for key in ("cedar-flex", "dune-right", "brook-left"):
+            self.item(key)["ads"]["landing"] = "missing"
+        full = channels.plan(self.current, self.signals, self.prior)
+        short = channels.plan(self.current, self.signals, self.prior, top=1)
+        self.assertNotIn("top", full)
+        self.assertEqual(short["top"], 1)
+        for platform, board in full["platforms"].items():
+            for team, rows in board.items():
+                shown = short["platforms"][platform][team]
+                self.assertEqual([r for r in shown if r["alerts"]], [r for r in rows if r["alerts"]])
+                self.assertTrue(all(r in rows for r in shown))
+                places = [(r["group"], r["kind"]) for r in shown if not r["alerts"]]
+                self.assertEqual(len(places), len(set(places)))
+                self.assertFalse(any(r["group"] == "hold" and not r["alerts"] for r in shown))
+        self.assertGreater(len([r for r in short["platforms"]["north"]["ads"]
+                                if "check_landing" in r["alerts"]]), 1)
+        self.assertIn("cedar-flex", {r["id"] for r in short["platforms"]["south"]["ads"]})
+
+    def test_urgent_maintenance_does_not_consume_regular_slot(self):
+        self.item("brook-left")["seo"]["page"] = "wrong"
+        selected = self.board(team="seo", top=1)["seo"]
+        maintenance = [r for r in selected if r["kind"] == "player" and r["group"] == "maintain"]
+        self.assertTrue(any(r["alerts"] for r in maintenance))
+        routine = [r for r in maintenance if not r["alerts"]]
+        self.assertEqual(len(routine), 1)
+        self.assertGreater(routine[0]["rank_in_kind"], 1)
+
+    def test_short_research_does_not_fill_slots_with_empty_or_zero_signal(self):
+        for item in self.current["items"]:
+            item.pop("visitors", None)
+            item.pop("buyers", None)
+            item.pop("usage_pct", None)
+        self.item("cedar-flex", self.current).update(buyers=0)
+        short = channels.plan(self.current, top=5)
+        for board in short["platforms"].values():
+            for rows in board.values():
+                self.assertFalse(any(r["group"] == "research" for r in rows))
+        one = self.item("cedar-flex")
+        one.pop("votes")
+        signals = {**self.signals, "items": [one]}
+        one["ads"] = {"landing": "ready", "spend": "0.00"}
+        partial = channels.plan(self.current, signals, top=5)["platforms"]["north"]
+        self.assertNotIn("cedar-flex", [r["id"] for r in partial["ads"]])
+        self.assertIn("cedar-flex", [r["id"] for r in partial["seo"]])
+
+    def test_only_new_or_reissued_can_enter_short_research_on_change_alone(self):
+        for row in self.current["items"]:
+            for name in ("usage_pct", "buyers", "visitors"):
+                row.pop(name, None)
+        prior = deepcopy(self.current)
+        prior["as_of"] = self.prior["as_of"]
+        prior["items"].remove(self.item("cedar-flex", prior))
+        self.item("brook-left", prior)["price"] = "8.75"
+        self.item("dune-right", prior)["person"] = "former"
+        result = channels.plan(self.current, previous=prior, top=5)["platforms"]["north"]["ads"]
+        ids = {r["id"] for r in result if r["group"] == "research"}
+        self.assertIn("cedar-flex", ids)
+        self.assertIn("dune-right", ids)
+        self.assertNotIn("brook-left", ids)
+
+    def test_member_orders_are_only_a_bundle_research_signal(self):
+        for name in ("bridge", "trio"):
+            self.item(name, self.current).update(buyers=0, visitors=20)
+            self.item(name, self.current).pop("cost")
+            self.item(name).pop("ads")
+            self.item(name).pop("seo")
+            self.item(name)["member_orders"] = 3 if name == "trio" else 0
+        self.item("bridge")["votes"] = 200
+        result = self.board(top=1)
+        for team in ("seo", "ads"):
+            picks = [r for r in result[team] if r["kind"] == "bundle" and not r["alerts"]]
+            self.assertEqual([r["id"] for r in picks], ["trio"])
+            self.assertEqual(picks[0]["member_orders"], 3)
+            self.assertEqual(picks[0]["buyers"], 0)
+            self.assertEqual(picks[0]["group"], "research")
+            self.assertEqual(picks[0]["action"], "check_increment")
+        self.assertIsNone(picks[0]["orders"])
+        self.item("bridge", self.current)["buyers"] = 1
+        self.assertEqual(self.task("bridge")["rank_in_kind"], 1)
+        self.item("cedar-flex")["available"] = False
+        self.assertEqual(self.task("trio", top=1)["group"], "hold")
+
+    def test_reject_invalid_limits_and_member_orders(self):
+        for v in (True, 0, -1, 1.5, "2"):
+            with self.assertRaises(review.Invalid):
+                self.board(top=v)
+        for key, value in (("trio", True), ("trio", -1), ("trio", 1.5), ("cedar-flex", 2), ("spark-set", 1)):
+            with self.subTest(key=key, value=value), self.assertRaises(review.Invalid):
+                self.item(key)["member_orders"] = value
+                self.board()
+            self.item(key).pop("member_orders")
+        p = self.cli("--top", "0")
+        self.assertEqual(p.returncode, 2)
+        self.assertFalse(p.stdout)
+
+    def test_optional_signals_preserve_the_previous_columns_when_absent(self):
+        for row in self.signals["items"]:
+            row.pop("member_orders", None)
+        for rows in self.board().values():
+            self.assertTrue(all("member_orders" not in r for r in rows))
+        result = self.cli("--team", "seo", "--format", "csv")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("member_orders", result.stdout.splitlines()[0])
+        self.item("bridge")["member_orders"] = 0
+        self.assertEqual(self.task("bridge")["member_orders"], 0)
+        self.assertNotIn("member_orders", self.task("trio"))
+
+    def test_short_csv_matches_json_and_keeps_team_boundaries(self):
+        p = self.cli("--signals", SIGNALS, "--team", "ads", "--top", "1", "--format", "csv")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        rows = list(csv.DictReader(p.stdout.splitlines()))
+        report = channels.plan(self.current, self.signals, team="ads", top=1)
+        self.assertEqual([(r["platform"], r["id"]) for r in rows],
+                         [(p, r["id"]) for p, b in report["platforms"].items() for r in b["ads"]])
+        self.assertTrue(all(r["team"] == "ads" and "impressions" not in r for r in rows))
+        self.assertEqual(next(r for r in rows if r["id"] == "trio")["member_orders"], "4")
+
     @staticmethod
     def cli(*args):
         return subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / "channels.py"), DEMO, *args],

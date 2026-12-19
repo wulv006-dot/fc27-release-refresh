@@ -190,6 +190,7 @@
     {
       "platform": "north",
       "id": "bridge",
+      "member_orders": 0,
       "kind": "bundle",
       "members": [
         "cedar-flex",
@@ -214,6 +215,7 @@
     {
       "platform": "north",
       "id": "trio",
+      "member_orders": 4,
       "kind": "bundle",
       "members": [
         "cedar-flex",

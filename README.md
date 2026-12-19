@@ -52,6 +52,10 @@ python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-re
 python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-refresh/examples/demo.json --signals skills/fc27-release-refresh/examples/signals.json --previous skills/fc27-release-refresh/examples/previous.json --team ads --format csv
 ~~~
 
+Add `--top 3` to either command for a daily queue. Keep up to three routine picks per platform, team, action group and kind, plus every alert. Ranks come from the full report. Omit the limit for a release audit. Check new and reissued offers separately.
+
+For bundles, optional `member_orders` counts distinct paid orders for at least two different members bought separately in the same platform and window, excluding orders for the bundle. This can prioritize research when other purchase evidence ties. Keep actual bundle buyers and attributed orders separate.
+
 Check `alerts` first, even for an excluded offer. Filter by platform, action group and offer kind. Use `rank_in_kind` to get the first few in each and check all urgent corrections. In the fictional example, the north edition of `cedar-flex` needs a search refresh and has positive mature paid results. `spark-reward` is useful for a guide. `spark-trade` has spend without a sale. The two offers keep their own evidence.
 
 No channel data yet? Omit `--signals` and its path. Public facts alone produce research leads. The `usage_roles` field highlights paid editions that sustain usage despite an above-median listed price among comparable cards. Omit `--previous` if you only have one catalog. Read the [team guide](skills/fc27-release-refresh/references/channels.md) for the [optional evidence file](skills/fc27-release-refresh/examples/signals.json), minimum runways and how to interpret the queues. These commands do not publish, connect to ad accounts or adjust spend.

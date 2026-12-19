@@ -32,7 +32,8 @@ def counts(data, *keys):
 
 
 def check_channels(row):
-    counts(row, "votes")
+    counts(row, "votes", "member_orders")
+    require("member_orders" not in row or row["kind"] == "bundle", "member orders need a bundle")
     require("available" not in row or type(row["available"]) is bool, "invalid availability")
     seo = row.get("seo", {})
     ads = row.get("ads", {})
@@ -75,8 +76,8 @@ def match_signals(snapshot, catalog, signals):
             require(key in catalog and key not in matched, "unknown or repeated signal row")
             item = catalog[key]
             fields = IDENTITY[item["kind"]]
-            require(row.keys() <= fields | {"platform", "id", "kind", "seo", "ads", "votes", "available"},
-                    "unexpected signal field")
+            common = {"platform", "id", "kind", "seo", "ads", "votes", "available", "member_orders"}
+            require(row.keys() <= fields | common, "unexpected signal field")
             require(row.get("kind") == item["kind"] and
                     all((k in row) == (k in item) and row.get(k) == item.get(k)
                         for k in fields - {"members"}), "wrong edition, parent or round")
@@ -240,11 +241,33 @@ def order(row):
         impact = -(amount(row, "spend") or 0)
     return (not row["alerts"], GROUPS.index(group), impact, -(row.get("impressions") or 0),
             -(row["lower_pct"] or 0), -(row["buyers"] or 0),
+            -row.get("member_orders", 0) if group == "research" else 0,
             group == "research" and not row["usage_roles"], -(row["votes"] or 0),
             -(row["usage_pct"] or 0), row["id"])
 
 
-def plan(snapshot, signals=None, previous=None, *, team="both", seo_hours=72, ads_hours=24):
+def shortlist(rows, limit):
+    """Budget routine work separately from urgent checks. Preserve full-list ranks."""
+    used = Counter()
+    for row in rows:
+        if row["alerts"]:
+            yield row
+            continue
+        if row["group"] == "hold":
+            continue
+        if row["group"] == "research" and row["change"] not in ("new", "reissued"):
+            evidence = ("impressions", "organic_clicks", "ad_clicks", "orders",
+                        "buyers", "member_orders", "votes", "usage_pct")
+            if not any(row.get(k) for k in evidence) and not amount(row, "spend"):
+                continue
+        bucket = (row["group"], row["kind"])
+        if used[bucket] < limit:
+            used[bucket] += 1
+            yield row
+
+
+def plan(snapshot, signals=None, previous=None, *, team="both", seo_hours=72, ads_hours=24, top=None):
+    require(top is None or (type(top) is int and top > 0), "expected a positive shortlist size")
     report = review.review(snapshot, previous)
     now, catalog = review.index(snapshot)
     old = review.index(previous)[1] if previous is not None else {}
@@ -285,6 +308,8 @@ def plan(snapshot, signals=None, previous=None, *, team="both", seo_hours=72, ad
                        review_by=end.isoformat() if end else None,
                        **{k: info.get(k) for k in ("buyers", "visitors", "lower_pct", "usage_pct")},
                        **metrics(channel, source.get(channel, {})))
+            if "member_orders" in source:
+                row["member_orders"] = source["member_orders"]
             short = end is not None and (end - now).total_seconds() <= hours[channel] * 3600
             shared = topics[platform, row.get("topic")] > 1
             row["alerts"] = alerts(channel, row, info["flags"], short)
@@ -298,6 +323,10 @@ def plan(snapshot, signals=None, previous=None, *, team="both", seo_hours=72, ad
                 bucket = (row["group"], row["kind"])
                 ranks[bucket] += 1
                 row["rank_in_kind"] = ranks[bucket]
+            if top is not None:
+                rows[:] = shortlist(rows, top)
+    if top is not None:
+        report["top"] = top
     return {**{k: v for k, v in report.items() if k != "platforms"},
             "lead_hours": {t: hours[t] for t in teams}, "platforms": boards}
 
@@ -307,6 +336,9 @@ def export_csv(result):
     fields = ["team", "platform", "as_of", "window_hours", "unit", "lead_hours", *COMMON]
     for team in teams:
         fields.extend(TEAM_FIELDS[team])
+    if any("member_orders" in row for board in result["platforms"].values()
+           for tasks in board.values() for row in tasks):
+        fields.append("member_orders")
     writer = csv.DictWriter(sys.stdout, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     for platform, board in result["platforms"].items():
@@ -328,6 +360,7 @@ def main():
     parser.add_argument("--format", choices=("json", "csv"), default="json")
     parser.add_argument("--seo-hours", type=int, default=72, help="minimum runway for a new page")
     parser.add_argument("--ads-hours", type=int, default=24, help="minimum runway for a paid test")
+    parser.add_argument("--top", type=int, help="routine picks per group and kind, plus every alert")
     args = parser.parse_args()
 
     def optional(path):
@@ -339,7 +372,7 @@ def main():
 
     try:
         result = plan(review.read_snapshot(args.snapshot), optional(args.signals), optional(args.previous),
-                      team=args.team, seo_hours=args.seo_hours, ads_hours=args.ads_hours)
+                      team=args.team, seo_hours=args.seo_hours, ads_hours=args.ads_hours, top=args.top)
     except Invalid as exc:
         parser.error(str(exc))
     except (OSError, ValueError, RecursionError):

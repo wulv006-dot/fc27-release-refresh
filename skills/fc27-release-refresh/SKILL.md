@@ -39,6 +39,8 @@ Use the supplied local snapshot. For a pasted catalog or an authorized public ev
 python -B scripts/channels.py examples/demo.json --signals examples/signals.json --previous examples/previous.json --team seo --format csv
 ~~~
 
+For a daily shortlist, add `--top 3` or the requested count. This limits routine picks per platform, team, group and kind. Preserve every alert. For a full audit or new release, omit the limit. Inspect new and reissued items separately, including bundles outside the daily list. A member co-purchase is a lead for testing an offer. Report actual bundle buyers separately.
+
 Switch to `--team ads` for paid acquisition. Omit `--signals` when no channel evidence is available. Do not combine real data with synthetic signals. Without Python, apply the same checks manually and label the result as a manual shortlist.
 
 Return separate promotion, maintenance, test and research lists. Read all `alerts` including holds. Lead with urgent corrections and the strongest opportunities by platform and kind. Show the exact edition, reason, next step, deadline and outcome to check. Give a specific keyword angle or test hypothesis. Name proposed keywords as hypotheses unless supported by query evidence. Keep excluded offers and missing evidence visible. Never use search interest as attributed sales. Do not spend, change campaigns or publish pages.
