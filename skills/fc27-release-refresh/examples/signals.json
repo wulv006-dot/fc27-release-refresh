@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "as_of": "2032-03-07T12:00:00Z",
+  "unit": "credits",
+  "window_hours": 48,
+  "items": [
+    {
+      "platform": "north",
+      "id": "cedar-flex",
+      "kind": "player",
+      "person": "cedar",
+      "votes": 39,
+      "seo": {
+        "topic": "flex-starter",
+        "intent": "buy",
+        "page": "stale",
+        "impressions": 1800,
+        "clicks": 54
+      },
+      "ads": {
+        "landing": "ready",
+        "clicks": 80,
+        "orders": 9,
+        "spend": "43.20",
+        "contribution": "71.50",
+        "mature": true
+      }
+    },
+    {
+      "platform": "north",
+      "id": "brook-left",
+      "kind": "player",
+      "person": "brook",
+      "seo": {
+        "topic": "left-role",
+        "intent": "compare",
+        "page": "missing",
+        "impressions": 950,
+        "clicks": 21
+      },
+      "ads": {
+        "landing": "ready"
+      }
+    },
+    {
+      "platform": "north",
+      "id": "dune-right",
+      "kind": "player",
+      "person": "dune",
+      "votes": 71,
+      "seo": {
+        "topic": "right-role",
+        "intent": "compare",
+        "page": "current",
+        "impressions": 640,
+        "clicks": 25
+      },
+      "ads": {
+        "landing": "ready"
+      }
+    },
+    {
+      "platform": "north",
+      "id": "spark-reward",
+      "kind": "player",
+      "person": "spark",
+      "votes": 3000,
+      "seo": {
+        "topic": "earn-spark",
+        "intent": "guide",
+        "page": "missing",
+        "impressions": 2200,
+        "clicks": 65
+      },
+      "ads": {
+        "landing": "ready"
+      }
+    },
+    {
+      "platform": "north",
+      "id": "spark-trade",
+      "kind": "player",
+      "person": "spark",
+      "seo": {
+        "topic": "spark-edition",
+        "intent": "buy",
+        "page": "current",
+        "impressions": 175,
+        "clicks": 3
+      },
+      "ads": {
+        "landing": "ready",
+        "clicks": 60,
+        "orders": 0,
+        "spend": "28.60",
+        "contribution": "0",
+        "mature": true
+      }
+    },
+    {
+      "platform": "north",
+      "id": "ivy-new",
+      "kind": "player",
+      "person": "ivy",
+      "votes": 160,
+      "ads": {
+        "landing": "wrong"
+      }
+    },
+    {
+      "platform": "north",
+      "id": "spark-set",
+      "kind": "sbc",
+      "votes": 592,
+      "seo": {
+        "topic": "spark-requirements",
+        "intent": "guide",
+        "page": "current",
+        "impressions": 2100,
+        "clicks": 240
+      },
+      "ads": {
+        "landing": "ready",
+        "clicks": 150,
+        "orders": 11,
+        "spend": "8.75",
+        "contribution": "12.10",
+        "mature": true
+      }
+    },
+    {
+      "platform": "north",
+      "id": "spark-plus",
+      "kind": "sbc",
+      "parent": "spark-set",
+      "votes": 90,
+      "seo": {
+        "topic": "spark-requirements",
+        "intent": "guide",
+        "page": "missing",
+        "impressions": 80,
+        "clicks": 12
+      },
+      "ads": {
+        "landing": "ready"
+      }
+    },
+    {
+      "platform": "north",
+      "id": "crest",
+      "kind": "pack",
+      "round": "second",
+      "seo": {
+        "topic": "crest-round",
+        "intent": "buy",
+        "page": "stale",
+        "impressions": 280,
+        "clicks": 25
+      },
+      "ads": {
+        "landing": "ready",
+        "clicks": 32,
+        "orders": 3,
+        "spend": "3.75",
+        "contribution": "5.10",
+        "mature": false
+      }
+    },
+    {
+      "platform": "north",
+      "id": "sunrise",
+      "kind": "pack",
+      "round": "opening",
+      "seo": {
+        "topic": "sunrise-round",
+        "intent": "buy",
+        "page": "current",
+        "impressions": 1200,
+        "clicks": 93
+      },
+      "ads": {
+        "landing": "ready",
+        "clicks": 150,
+        "orders": 9,
+        "spend": "9.75",
+        "contribution": "14.30",
+        "mature": true
+      }
+    },
+    {
+      "platform": "north",
+      "id": "bridge",
+      "kind": "bundle",
+      "members": [
+        "cedar-flex",
+        "brook-left"
+      ],
+      "seo": {
+        "topic": "left-pair",
+        "intent": "compare",
+        "page": "current",
+        "impressions": 670,
+        "clicks": 35
+      },
+      "ads": {
+        "landing": "ready",
+        "clicks": 40,
+        "orders": 5,
+        "spend": "4.20",
+        "contribution": "14",
+        "mature": true
+      }
+    },
+    {
+      "platform": "north",
+      "id": "trio",
+      "kind": "bundle",
+      "members": [
+        "cedar-flex",
+        "brook-left",
+        "spark-trade"
+      ],
+      "votes": 27,
+      "seo": {
+        "topic": "three-roles",
+        "intent": "compare",
+        "page": "missing",
+        "impressions": 470,
+        "clicks": 29
+      },
+      "ads": {
+        "landing": "ready"
+      }
+    }
+  ]
+}

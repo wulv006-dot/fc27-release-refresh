@@ -36,6 +36,10 @@ Use the fictional example to check your reasoning.
 - `trio` fits three distinct roles. Its spread is 5.60 credits above its largest member. Check take-up and displaced individual purchases before expanding exposure.
 - `sunrise` reaches its exact cutoff in the current snapshot. `crest` starts another round. Compare the latter only on its new evidence.
 
+## Channel work
+
+Use [the SEO and Ads guide](channels.md) for a team shortlist. Check the real time left before proposing a page or test. Revisit an existing page when the same topic already has a destination. Keep optional versions next to their base and judge campaign performance on its own evidence.
+
 ## Measurement and communication
 
 Choose one outcome for each decision before measuring it. For a placement, examine distinct buyers per eligible visitor. For a bundle, track attach rate, contribution per eligible visitor, order value and substitution of single items. Use the same cost basis across groups. Report unobserved costs separately.

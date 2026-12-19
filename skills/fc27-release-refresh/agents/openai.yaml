@@ -1,4 +1,4 @@
 interface:
   display_name: "FC 27 Release Refresh"
-  short_description: "Review weekly drops and plan catalog changes offline"
-  default_prompt: "Use $fc27-release-refresh to review my local FC 27 snapshot and flag changes for this week."
+  short_description: "Shortlist FC 27 offers for the store, SEO and Ads"
+  default_prompt: "Use $fc27-release-refresh to shortlist offers from my local catalog for SEO and Ads, with a separate list of pages and campaigns to review."

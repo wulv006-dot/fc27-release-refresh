@@ -11,11 +11,15 @@
 !/skills/fc27-release-refresh/agents/openai.yaml
 !/skills/fc27-release-refresh/scripts/
 !/skills/fc27-release-refresh/scripts/review.py
+!/skills/fc27-release-refresh/scripts/channels.py
 !/skills/fc27-release-refresh/references/
 !/skills/fc27-release-refresh/references/input.md
 !/skills/fc27-release-refresh/references/playbook.md
+!/skills/fc27-release-refresh/references/channels.md
 !/skills/fc27-release-refresh/examples/
 !/skills/fc27-release-refresh/examples/demo.json
+!/skills/fc27-release-refresh/examples/signals.json
 !/skills/fc27-release-refresh/examples/previous.json
 !/tests/
 !/tests/test_review.py
+!/tests/test_channels.py

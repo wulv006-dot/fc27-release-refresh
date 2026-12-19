@@ -37,13 +37,32 @@ Try these prompts.
 
 For your own review, provide local JSON files following the [input contract](skills/fc27-release-refresh/references/input.md). Use stable aliases and aggregate counts. Keep real inputs and generated reports outside the checkout and out of issues, pull requests and examples. A schema check cannot anonymize your data.
 
+## Shortlist offers for SEO and Ads
+
+Try either of these prompts with the installed skill.
+
+> Use $fc27-release-refresh to prioritize SEO work by edition. Which pages need a refresh, which topics should share a destination, and which opportunities have enough time for a new page?
+
+> Use $fc27-release-refresh to separate paid winners, loss reviews, test candidates and exclusions. For each proposed test, give one angle, the audience, landing check and stopping condition. Keep the account unchanged.
+
+Run these from the repository root to print separate CSV lists. Leave off `--team` and `--format` for a single JSON report with both teams.
+
+~~~sh
+python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-refresh/examples/demo.json --signals skills/fc27-release-refresh/examples/signals.json --previous skills/fc27-release-refresh/examples/previous.json --team seo --format csv
+python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-refresh/examples/demo.json --signals skills/fc27-release-refresh/examples/signals.json --previous skills/fc27-release-refresh/examples/previous.json --team ads --format csv
+~~~
+
+Check `alerts` first, even for an excluded offer. Filter by platform, action group and offer kind. Use `rank_in_kind` to get the first few in each and check all urgent corrections. In the fictional example, the north edition of `cedar-flex` needs a search refresh and has positive mature paid results. `spark-reward` is useful for a guide. `spark-trade` has spend without a sale. The two offers keep their own evidence.
+
+No channel data yet? Omit `--signals` and its path. Public facts alone produce research leads. The `usage_roles` field highlights paid editions that sustain usage despite an above-median listed price among comparable cards. Omit `--previous` if you only have one catalog. Read the [team guide](skills/fc27-release-refresh/references/channels.md) for the [optional evidence file](skills/fc27-release-refresh/examples/signals.json), minimum runways and how to interpret the queues. These commands do not publish, connect to ad accounts or adjust spend.
+
 ## Verify
 
 ~~~sh
 python -B -m unittest discover -s tests -v
 ~~~
 
-Tests exercise snapshot comparison, identity, expiry, pricing arithmetic, slot matching, small samples and malformed inputs. All fixtures are synthetic.
+Tests exercise snapshot comparisons, identity, expiry, pricing, slot matching, channel attribution, evidence gaps, urgent corrections and malformed inputs. All fixtures are synthetic.
 
 ## Scope and license
 

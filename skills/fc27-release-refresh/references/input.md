@@ -41,6 +41,8 @@ All aliases start with a lowercase ASCII letter, then up to 47 lowercase letters
 | Pack | Require a `round` alias. Start a fresh measurement window when the offer renews. Never put last round's buyers on a current round |
 | Bundle | Require `members`, a list of 2–11 distinct player IDs on the same platform. Enter the full bundle price and full estimated cost for one basket |
 
+For search and campaign planning, keep measurements in a separate optional [signals file](channels.md). The catalog format stays unchanged. If a challenge is only offered as a package, model that offer as a single SBC with its own ID and end time. Use `parent` only for an optional version sold alongside a valid base. A player bundle always lists its individual player editions.
+
 ## Reading a report
 
 Each platform has its own lists keyed by offer type or parent. `details` gives counts, flags, and notes for each ID. The following checks are transparent examples that you can adapt to local evidence.

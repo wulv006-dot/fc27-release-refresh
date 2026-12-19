@@ -1,6 +1,6 @@
 ---
 name: fc27-release-refresh
-description: Review FC 27 weekly drops and major releases using local, aggregate catalog snapshots. Use for FC27 周更, 大版本更新, Players, SBC, Packs, Bundle, recommendation rotation, promotion categories, and a release communication checklist. Produces an offline change proposal.
+description: Review FC 27 weekly drops and major releases with local catalog snapshots. Shortlist Players, SBCs, Packs and Bundles for storefront placement, SEO content maintenance or Ads tests. Use for FC27 周更、大版本更新、SEO 选题、Ads 选品、重点推广和到期维护. Produces offline proposals.
 license: MIT
 ---
 
@@ -12,6 +12,7 @@ Use this skill when a content drop changes which offers deserve attention. It ru
 
 - **Weekly** covers new, changed, expired, missing and reissued items. Recheck current leaders, the dependencies of affected bundles and the most recent experiments.
 - **Major** repeats the checks across every platform and category. Rebuild the shortlist, check promotion navigation, and review the timing of any customer copy.
+- **SEO and Ads** can run independently of a store review. For keyword targets, landing pages, campaigns, new tests or expiring offers, use [the channel guide](references/channels.md). A request for one team needs only that team's output.
 - If no usable data is available, show the synthetic demo or request a sanitized snapshot. Label a demo clearly. Never use demo numbers as evidence about live items.
 
 ## Run the review
@@ -29,6 +30,18 @@ For real data read [the input contract](references/input.md) first. Use a local 
 3. Read the platform boards. Use the ranked lists to build a shortlist, inspect the underlying counts and decide which exploratory items deserve a bounded test. Check evidence age and low sample sizes. Popularity is context for a specific edition.
 4. Check complementary roles, timing, savings, extra spend and the spread comparison for each suggested bundle. Explain which real formation could use all members. A proposed combination needs a fresh review in the snapshot before launch.
 5. Apply the [decision guide](references/playbook.md) to select placements, review customer wording, and plan a rollback. Keep test and paid traffic separate when the data permits.
+
+## Shortlist for SEO or Ads
+
+Use the supplied local snapshot. For a pasted catalog or an authorized public evidence summary, map exact editions to stable aliases using the [input contract](references/input.md). Leave unknown counts and costs out. Keep any name-to-alias key local and separate. No private system access is needed. For a public-only request, start with the available public evidence. If the user requests a lookup, use their authorized read-only research tools separately, record source dates, and then run the reviewer offline. Never infer purchases from game usage.
+
+~~~sh
+python -B scripts/channels.py examples/demo.json --signals examples/signals.json --previous examples/previous.json --team seo --format csv
+~~~
+
+Switch to `--team ads` for paid acquisition. Omit `--signals` when no channel evidence is available. Do not combine real data with synthetic signals. Without Python, apply the same checks manually and label the result as a manual shortlist.
+
+Return separate promotion, maintenance, test and research lists. Read all `alerts` including holds. Lead with urgent corrections and the strongest opportunities by platform and kind. Show the exact edition, reason, next step, deadline and outcome to check. Give a specific keyword angle or test hypothesis. Name proposed keywords as hypotheses unless supported by query evidence. Keep excluded offers and missing evidence visible. Never use search interest as attributed sales. Do not spend, change campaigns or publish pages.
 
 ## Return an actionable brief
 

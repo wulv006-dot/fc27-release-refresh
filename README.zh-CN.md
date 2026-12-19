@@ -38,6 +38,37 @@ python skills/fc27-release-refresh/scripts/review.py skills/fc27-release-refresh
 
 自己的数据按[输入格式](skills/fc27-release-refresh/references/input.md)整理，只保留商品代号和聚合数字。把真实快照、结果和商业资料放在仓库外。格式校验不能代替脱敏。公开反馈问题时请使用虚构样例。
 
+## SEO 和 Ads 团队怎么用
+
+把下列任意一句交给已安装技能的 Agent。只要一个团队的结果时，它会单独输出。
+
+> 用 $fc27-release-refresh 给 SEO 选题。这是本周商品表和脱敏后的搜索词组数据。按平台、品类选出值得更新的旧页、值得新建的页面、需要合并的重复主题和临期内容。每项写明版本、用户搜什么、改哪一段、何时复查和看哪个指标。
+
+> 用 $fc27-release-refresh 给 Ads 选品。请把已有盈利投放、需要排查的消耗、小范围测试和应排除的版本分开。按同一归因窗口核对实付、成本和花费。给出每个测试的卖点、落地页要求和停止条件，不操作账户。
+
+> 用 $fc27-release-refresh 筛这份公开榜单。没有订单和投放数据。先比较同位置、相近价位的可交易版本，把免费奖励和对应 SBC 分开，按团队给出最值得核实的候选和缺失证据。
+
+| 团队 | 先看什么 | 样例中的判断 |
+| --- | --- | --- |
+| SEO | 搜索意图、已有页面、查询曝光、精确版本和剩余有效期 | `cedar-flex` 值得刷新旧页。不可交易的 `spark-reward` 可做获取攻略。 |
+| Ads | 落地页、归因成熟度、实付订单和扣除广告费后的贡献 | `cedar-flex` 在 north 值得维护。奖励卡的同名可交易版 `spark-trade` 有消耗却没成交，先查流量。 |
+| 组合 | 同单增量、成员可用性、位置互补、单买替代和最早到期时间 | `trio` 值得小测，`bridge` 先核增量收益。SBC 可选加购版跟随普通版。 |
+
+在仓库根目录分别运行即可得到两份 CSV。直接运行会输出到终端，真实结果请保存到仓库外的私人目录。
+
+~~~sh
+python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-refresh/examples/demo.json --signals skills/fc27-release-refresh/examples/signals.json --previous skills/fc27-release-refresh/examples/previous.json --team seo --format csv
+python -B skills/fc27-release-refresh/scripts/channels.py skills/fc27-release-refresh/examples/demo.json --signals skills/fc27-release-refresh/examples/signals.json --previous skills/fc27-release-refresh/examples/previous.json --team ads --format csv
+~~~
+
+先看 `alerts`，即使暂不推广也可能要处理错链或亏损。再按 `platform`、`group` 和 `kind` 筛选，`rank_in_kind` 是组内顺位。`focus` 是重点，`maintain` 是维护或纠错，`test` 是小测，`research` 是补证，`hold` 暂不推广。即便只看前几名，也请检查全部到期和错链。销售证据、广告归因和搜索表现分开看。
+
+- `usage_roles` 标记同一平台和位置上，标价高于中位数、使用率为正且不低于中位数的可交易版本。至少需要三个可比版本。仅在其他证据相当时优先调研，不当作购买或广告盈利证据。
+- 有商品表就能开始。没有渠道数据时省略 `--signals` 及其路径，没有历史表时省略 `--previous` 及其路径。只有公开热度时先形成调查清单。不能把示例渠道数据套到真实商品上。
+- [渠道数据样例](skills/fc27-release-refresh/examples/signals.json)只用代号与聚合数。SEO 录入主题、意图、页面状态、展示和点击。Ads 录入落地页状态、点击、订单、花费、扣广告费前的总贡献和归因是否成熟。缺项留空时请省略该字段，未知成本不能填零。
+- `review_by` 取商品、主款及成员的最早截止时间。可用 `--seo-hours` 和 `--ads-hours` 设置建页和试投所需时间，示例默认 72 和 24 小时。时间不足的商品优先更新现有专题，核对广告结束时间。
+- [团队指南](skills/fc27-release-refresh/references/channels.md)说明了字段、排序、复查办法和试投边界。程序不会登录站点、调整广告预算或替你发布页面。
+
 ## 运行测试
 
 ~~~sh
