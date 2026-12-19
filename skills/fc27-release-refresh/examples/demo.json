@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "as_of": "2032-03-07T12:00:00Z",
+  "unit": "credits",
+  "window_hours": 48,
+  "items": [
+    {
+      "platform": "north",
+      "id": "cedar-flex",
+      "kind": "player",
+      "person": "cedar",
+      "roles": [
+        "left",
+        "middle"
+      ],
+      "tradeable": true,
+      "price": "21.40",
+      "cost": "12.00",
+      "buyers": 24,
+      "visitors": 220,
+      "usage_pct": 4
+    },
+    {
+      "platform": "north",
+      "id": "brook-left",
+      "kind": "player",
+      "person": "brook",
+      "roles": [
+        "left"
+      ],
+      "tradeable": true,
+      "price": "12.60",
+      "cost": "9.50",
+      "buyers": 6,
+      "visitors": 110,
+      "usage_pct": 12
+    },
+    {
+      "platform": "north",
+      "id": "dune-right",
+      "kind": "player",
+      "person": "dune",
+      "roles": [
+        "right"
+      ],
+      "tradeable": true,
+      "price": "7.80",
+      "cost": null,
+      "buyers": 1,
+      "visitors": 2,
+      "usage_pct": 6
+    },
+    {
+      "platform": "north",
+      "id": "spark-reward",
+      "kind": "player",
+      "person": "spark",
+      "roles": [
+        "right"
+      ],
+      "tradeable": false,
+      "price": null,
+      "cost": null,
+      "buyers": null,
+      "visitors": null,
+      "usage_pct": 34
+    },
+    {
+      "platform": "north",
+      "id": "spark-trade",
+      "kind": "player",
+      "person": "spark",
+      "roles": [
+        "right"
+      ],
+      "tradeable": true,
+      "price": "28.40",
+      "cost": "18.00",
+      "buyers": 0,
+      "visitors": 95,
+      "usage_pct": 1
+    },
+    {
+      "platform": "north",
+      "id": "ivy-new",
+      "kind": "player",
+      "person": "ivy",
+      "roles": [
+        "left",
+        "right"
+      ],
+      "tradeable": null,
+      "price": "7.00",
+      "cost": null,
+      "buyers": null,
+      "visitors": null,
+      "usage_pct": null
+    },
+    {
+      "platform": "north",
+      "id": "spark-set",
+      "kind": "sbc",
+      "price": "6.25",
+      "cost": "4.95",
+      "ends_at": "2032-03-10T20:00:00+02:00",
+      "buyers": 15,
+      "visitors": 140
+    },
+    {
+      "platform": "north",
+      "id": "spark-plus",
+      "kind": "sbc",
+      "parent": "spark-set",
+      "price": "9.20",
+      "cost": "7.50",
+      "ends_at": "2032-03-10T20:00:00+02:00",
+      "buyers": 4,
+      "visitors": 20
+    },
+    {
+      "platform": "north",
+      "id": "crest",
+      "kind": "pack",
+      "round": "second",
+      "price": "8.50",
+      "cost": "6.90",
+      "ends_at": "2032-03-14T12:00:00Z",
+      "buyers": 4,
+      "visitors": 50
+    },
+    {
+      "platform": "north",
+      "id": "sunrise",
+      "kind": "pack",
+      "round": "opening",
+      "price": "5.50",
+      "cost": "4.30",
+      "ends_at": "2032-03-07T14:00:00+02:00",
+      "buyers": 5,
+      "visitors": 60
+    },
+    {
+      "platform": "north",
+      "id": "bridge",
+      "kind": "bundle",
+      "members": [
+        "cedar-flex",
+        "brook-left"
+      ],
+      "price": "31.90",
+      "cost": "22.55",
+      "buyers": 9,
+      "visitors": 110
+    },
+    {
+      "platform": "north",
+      "id": "crossing",
+      "kind": "bundle",
+      "members": [
+        "dune-right",
+        "spark-reward"
+      ],
+      "price": "17.00",
+      "cost": "14.60"
+    },
+    {
+      "platform": "south",
+      "id": "cedar-flex",
+      "kind": "player",
+      "person": "cedar",
+      "roles": [
+        "left",
+        "middle"
+      ],
+      "tradeable": true,
+      "price": "19.00",
+      "cost": "12.50",
+      "buyers": 7,
+      "visitors": 120
+    },
+    {
+      "platform": "north",
+      "id": "trio",
+      "kind": "bundle",
+      "members": [
+        "cedar-flex",
+        "brook-left",
+        "spark-trade"
+      ],
+      "price": "56.00",
+      "cost": "40.00",
+      "buyers": 5,
+      "visitors": 120
+    }
+  ]
+}

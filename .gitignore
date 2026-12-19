@@ -1,0 +1,21 @@
+# Track only the distributable skill, its synthetic fixtures and tests.
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/README.zh-CN.md
+!/skills/
+!/skills/fc27-release-refresh/
+!/skills/fc27-release-refresh/SKILL.md
+!/skills/fc27-release-refresh/agents/
+!/skills/fc27-release-refresh/agents/openai.yaml
+!/skills/fc27-release-refresh/scripts/
+!/skills/fc27-release-refresh/scripts/review.py
+!/skills/fc27-release-refresh/references/
+!/skills/fc27-release-refresh/references/input.md
+!/skills/fc27-release-refresh/references/playbook.md
+!/skills/fc27-release-refresh/examples/
+!/skills/fc27-release-refresh/examples/demo.json
+!/skills/fc27-release-refresh/examples/previous.json
+!/tests/
+!/tests/test_review.py
