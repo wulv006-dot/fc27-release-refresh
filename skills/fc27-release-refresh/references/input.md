@@ -43,6 +43,26 @@ All aliases start with a lowercase ASCII letter, then up to 47 lowercase letters
 
 For search and campaign planning, keep measurements in a separate optional [signals file](channels.md). The catalog format stays unchanged. If a challenge is only offered as a package, model that offer as a single SBC with its own ID and end time. Use `parent` only for an optional version sold alongside a valid base. A player bundle always lists its individual player editions.
 
+## Community evidence
+
+Each offer can include a nonempty `community` array. Keep one observation per source and metric for that edition and platform. Use only evidence you are entitled to use. The reviewer reads the supplied observations offline. Keep original source links and any identity mapping separately. The [example](../examples/demo.json) uses fictional values.
+
+| Source | Metric | Offer | Interpretation |
+| --- | --- | --- | --- |
+| `futbin` | `popular_rank` | Player | Ordinal position on Popular |
+| `easysbc` | `trending_rank` | Player or SBC | Position on the matching Trending list |
+| `futgg` | `trending_rank` | Player | Independent reference |
+| `easysbc` | `usage_rank` | Player | Rank within a cohort and position, with required `scope` |
+| `easysbc` | `meta_rating` | Player | Performance rating for a specific card and role |
+| `easysbc` | `approval_pct` | SBC | Positive vote percentage, with `sample` for votes if known |
+| `easysbc` | `tactic_score` | Bundle | Context for a formation, with required `scope` |
+
+Supply `source`, `metric`, `observed_at` and `value`. The observation time must include an offset and be at or before the snapshot. Ranks are positive integers. Scores and percentages are numbers from 0 through 100. Use `usage_pct` on the item only for an actual usage percentage. Votes, ratings and usage ranks remain separate from purchase counts.
+
+Optional `sample` is a positive integer up to 10 billion. Use aliases for `scope` (population, position or formation) and `window` (the comparison interval). Give EasySBC Trending and FUTBIN Popular the same window alias for a matched pair. Their observation times may differ. This convention makes no claim about either site's refresh rate, formula or exact number of hours. A shared interval applies only to those two ranks. Omit unknown optional fields.
+
+The report retains each observation under `details`. It shows `same_window_ranks` only when both ranks share a nonempty window alias and the same scope, including two omitted scopes. Different windows or scopes stay separate. Changing only community observations leaves eligibility, catalog change status, paid rankings and channel shortlists unchanged.
+
 ## Reading a report
 
 Each platform has its own lists keyed by offer type or parent. `details` gives counts, flags, and notes for each ID. The following checks are transparent examples that you can adapt to local evidence.

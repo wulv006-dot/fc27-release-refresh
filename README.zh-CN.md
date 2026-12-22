@@ -38,6 +38,12 @@ python skills/fc27-release-refresh/scripts/review.py skills/fc27-release-refresh
 
 自己的数据按[输入格式](skills/fc27-release-refresh/references/input.md)整理，只保留商品代号和聚合数字。把真实快照、结果和商业资料放在仓库外。格式校验不能代替脱敏。公开反馈问题时请使用虚构样例。
 
+## 日常复盘与社区热度
+
+> 用 $fc27-release-refresh 复盘四类商品。逐类比较当前推荐和最强替补，说明保留、调整或继续试推的理由，列出待核项和下次复查时间。
+
+运行上面的示例，查看 north 平台 `cedar-flex` 的 `same_window_ranks`。这张虚构卡在同一统计窗口内的 FUTBIN Popular 排第 5、EasySBC Trending 排第 3。FUT.GG 排名、分段用卡名次、Meta 评分、SBC 投票和阵型人气各自保留。外部证据只辅助选款，成交排序保持独立。参见[四类日常流程](skills/fc27-release-refresh/references/playbook.md#daily-review)和[可选输入](skills/fc27-release-refresh/references/input.md#community-evidence)。原有快照可继续使用，全程离线。
+
 ## SEO 和 Ads 团队怎么用
 
 把下列任意一句交给已安装技能的 Agent。只要一个团队的结果时，它会单独输出。

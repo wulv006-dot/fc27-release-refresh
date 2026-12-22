@@ -18,7 +18,14 @@
       "cost": "12.00",
       "buyers": 24,
       "visitors": 220,
-      "usage_pct": 4
+      "usage_pct": 4,
+      "community": [
+        {"source": "futbin", "metric": "popular_rank", "window": "cycle-a", "value": 5, "observed_at": "2032-03-07T11:53:00Z"},
+        {"source": "easysbc", "metric": "trending_rank", "window": "cycle-a", "value": 3, "observed_at": "2032-03-07T11:55:00Z"},
+        {"source": "futgg", "metric": "trending_rank", "value": 7, "observed_at": "2032-03-07T11:58:00Z"},
+        {"source": "easysbc", "metric": "usage_rank", "scope": "elite-left", "sample": 320, "value": 2, "observed_at": "2032-03-05T12:00:00Z"},
+        {"source": "easysbc", "metric": "meta_rating", "scope": "left", "value": 89.2, "observed_at": "2032-03-07T11:55:00Z"}
+      ]
     },
     {
       "platform": "north",
@@ -104,7 +111,10 @@
       "cost": "4.95",
       "ends_at": "2032-03-10T20:00:00+02:00",
       "buyers": 15,
-      "visitors": 140
+      "visitors": 140,
+      "community": [
+        {"source": "easysbc", "metric": "approval_pct", "value": 84, "sample": 250, "observed_at": "2032-03-07T11:58:00Z"}
+      ]
     },
     {
       "platform": "north",
@@ -190,7 +200,10 @@
       "price": "56.00",
       "cost": "40.00",
       "buyers": 5,
-      "visitors": 120
+      "visitors": 120,
+      "community": [
+        {"source": "easysbc", "metric": "tactic_score", "scope": "formation-a", "value": 7.1, "observed_at": "2032-03-07T09:00:00Z"}
+      ]
     }
   ]
 }

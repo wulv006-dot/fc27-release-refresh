@@ -37,6 +37,12 @@ Try these prompts.
 
 For your own review, provide local JSON files following the [input contract](skills/fc27-release-refresh/references/input.md). Use stable aliases and aggregate counts. Keep real inputs and generated reports outside the checkout and out of issues, pull requests and examples. A schema check cannot anonymize your data.
 
+## Daily review with community evidence
+
+> Use $fc27-release-refresh for a daily review of Players, SBCs, Packs and Bundles. Compare the strongest alternative with each current choice and explain what to keep, test or revisit.
+
+The same demo prints `same_window_ranks` for the north edition of `cedar-flex`. FUTBIN Popular ranks it fifth and EasySBC Trending ranks it third in the fictional comparison window. FUT.GG, usage ranks, Meta Ratings, SBC votes and formation scores retain their own meanings. The paid order of offers stays independent. See the [daily workflow](skills/fc27-release-refresh/references/playbook.md#daily-review) and [optional inputs](skills/fc27-release-refresh/references/input.md#community-evidence). Existing snapshots still work. No account or network connection is required.
+
 ## Shortlist offers for SEO and Ads
 
 Try either of these prompts with the installed skill.

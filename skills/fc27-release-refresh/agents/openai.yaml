@@ -1,4 +1,4 @@
 interface:
   display_name: "FC 27 Release Refresh"
-  short_description: "Shortlist FC 27 offers for the store, SEO and Ads"
-  default_prompt: "Use $fc27-release-refresh to shortlist offers from my local catalog for SEO and Ads, with a separate list of pages and campaigns to review."
+  short_description: "Review FC 27 daily placements, releases, SEO and Ads"
+  default_prompt: "Use $fc27-release-refresh for a daily review of all four categories. Compare current offers with alternatives, explain any holds and propose the next test."

@@ -2,6 +2,21 @@
 
 Start with the commercial question. For example, decide whether to keep a featured offer, rotate in a new release, or introduce an optional bundle. State the time period, platform, audience and success measure. Keep your reference snapshot so later reviewers can reproduce the decision.
 
+## Daily review
+
+Start with unresolved checks, expiring offers and tests due for review. Check which new offers shoppers could actually see. Separate discovery, listing, first visibility and each placement change. Allow for delays and interrupted exposure. Preserve manual choices and record what would resolve each hold.
+
+Review every category on each platform even on quiet days. Compare the current placement with the strongest eligible alternative serving the same purpose. Include offers outside the current list, recent demand and trials with little visibility. Ask for placement history only if the decision needs it. Mark unavailable coverage explicitly.
+
+- **Players** Compare the exact tradeable edition, role, price tier and distinct buyers. Check the featured and popular lists separately. Compare EasySBC Trending and FUTBIN Popular in the same observation window. Record FUT.GG separately. A strong usage rank can suggest a test. Check free versions and cohort bias first.
+- **SBCs** Count unique buyers across versions of the same release where deduplicated data exists. For a one-time reward, check new demand. For a repeatable upgrade, distinguish paid orders, quantities and refresh cycles. Community approval needs a vote count to assess its reliability.
+- **Packs** Match the current round and sale interval. Compare guarantees, picks, budgets and time remaining. A popular reward cannot establish a pack's odds or sales. Identify a replacement before expiry.
+- **Bundles** Check current member prices and availability, actual bundle purchases and distinct lineup slots. Use a popular formation to explain possible fit. Separately evaluate incomplete same-platform baskets and the added cost of completing them. Keep full baskets and bundle orders out of that opportunity count.
+
+Prefer adjacent, equal windows such as two consecutive 24-hour periods. Compare similar positions and time on display. Report missing conversion denominators and cost coverage. Keep whole-order contribution separate from item contribution. The bundled example has overlapping windows and illustrates snapshot changes only.
+
+For each category give the current choice, best alternative, proposal, supporting evidence and next review time. Keep close calls stable and give a new trial time to collect evidence. Explain why a category stays unchanged or which information is missing. All outputs are proposals.
+
 ## Weekly pass
 
 1. Compare the previous and current snapshots. Record missing platforms, unexpected removals and offers that expire before the next review. If coverage dropped, establish which source changed first.

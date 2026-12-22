@@ -1,15 +1,16 @@
 ---
 name: fc27-release-refresh
-description: Review FC 27 weekly drops and major releases with local catalog snapshots. Shortlist Players, SBCs, Packs and Bundles for storefront placement, SEO content maintenance or Ads tests. Use for FC27 周更、大版本更新、SEO 选题、Ads 选品、重点推广和到期维护. Produces offline proposals.
+description: Review FC 27 daily placements, weekly drops and major releases with local catalog snapshots. Compare EasySBC Trending and FUTBIN Popular alongside FUT.GG. Use for 四类商品日常复盘或候选比较. Shortlist Players, SBCs, Packs and Bundles for storefront placement, SEO content maintenance or Ads tests. Use for FC27 周更、大版本更新、SEO 选题、Ads 选品、重点推广和到期维护. Produces offline proposals.
 license: MIT
 ---
 
 # FC 27 release review
 
-Use this skill when a content drop changes which offers deserve attention. It runs offline and produces a proposal. Review the user's goal, sales window, unit and available evidence before recommending a placement.
+Use this skill for routine placement reviews and content drops. It runs offline and produces a proposal. Review the user's goal, sales window, unit and available evidence before recommending a placement.
 
 ## Pick the scope
 
+- **Daily** covers all four categories even when the catalog is unchanged. Follow the [daily review](references/playbook.md#daily-review). Compare incumbents with alternatives and carry forward unresolved checks. Use the [community fields](references/input.md#community-evidence) for contextual ranks, ratings, votes and formations when available.
 - **Weekly** covers new, changed, expired, missing and reissued items. Recheck current leaders, the dependencies of affected bundles and the most recent experiments.
 - **Major** repeats the checks across every platform and category. Rebuild the shortlist, check promotion navigation, and review the timing of any customer copy.
 - **SEO and Ads** can run independently of a store review. For keyword targets, landing pages, campaigns, new tests or expiring offers, use [the channel guide](references/channels.md). A request for one team needs only that team's output.

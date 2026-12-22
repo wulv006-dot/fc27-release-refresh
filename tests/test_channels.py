@@ -321,6 +321,8 @@ class TeamTests(unittest.TestCase):
                 row.pop(name, None)
         prior = deepcopy(self.current)
         prior["as_of"] = self.prior["as_of"]
+        for row in prior["items"]:
+            row.pop("community", None)  # Today's observations postdate this snapshot.
         prior["items"].remove(self.item("cedar-flex", prior))
         self.item("brook-left", prior)["price"] = "8.75"
         self.item("dune-right", prior)["person"] = "former"

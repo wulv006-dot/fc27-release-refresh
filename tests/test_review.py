@@ -42,12 +42,78 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(self.details("cedar-flex")["buyers"], 24)
         self.assertAlmostEqual(self.details("cedar-flex")["lower_pct"], 7.4412)
 
+    def test_demo_keeps_votes_scores_and_futgg_separate(self):
+        rows = self.board()["details"]
+        self.assertEqual(rows["cedar-flex"]["same_window_ranks"],
+                         {"futbin": 5, "easysbc": 3, "window": "cycle-a"})
+        self.assertEqual(rows["spark-set"]["buyers"], 15)
+        self.assertEqual(rows["spark-set"]["community"][0]["sample"], 250)
+        self.assertEqual(rows["trio"]["community"][0]["scope"], "formation-a")
+        clean = deepcopy(self.data)
+        for row in clean["items"]:
+            row.pop("community", None)
+        report = review.review(self.data, self.old)
+        for platform in report["platforms"].values():
+            for detail in platform["details"].values():
+                detail.pop("community", None)
+                detail.pop("same_window_ranks", None)
+        self.assertEqual(report, review.review(clean, self.old))
+
     def test_usage_and_reward_do_not_transfer(self):
         self.item("spark-reward").update(usage_pct=100, buyers=80, visitors=80, price="8")
         self.assertIn("untradeable", self.details("spark-reward")["flags"])
         self.assertIn("spark-trade", self.board()["explore"]["player"])
         self.assertEqual(self.details("spark-trade")["buyers"], 0)
         self.assertIn("check_tradeability", self.details("ivy-new")["flags"])
+
+    def test_same_window_ranks_are_context_only(self):
+        sample = dict(source="futbin", metric="popular_rank", value=4,
+                      window="cycle-a", observed_at=self.data["as_of"])
+        other = dict(sample, source="easysbc", metric="trending_rank", value=1)
+        before = self.board()
+        self.item("spark-trade")["community"] = [sample, other]
+        after = self.board()
+        row = after["details"]["spark-trade"]
+        self.assertEqual(row["same_window_ranks"], {"window": "cycle-a", "futbin": 4, "easysbc": 1})
+        self.assertEqual(after["ranked"], before["ranked"])
+        self.assertEqual(after["explore"], before["explore"])
+        self.assertEqual(row["buyers"], 0)
+        self.assertNotIn("community", after["details"]["spark-reward"])
+        other["scope"] = "different-cohort"
+        self.assertNotIn("same_window_ranks", self.details("spark-trade"))
+        del other["scope"]
+        other["window"] = "cycle-b"
+        self.assertNotIn("same_window_ranks", self.details("spark-trade"))
+        del other["window"], sample["window"]
+        self.assertNotIn("same_window_ranks", self.details("spark-trade"))
+
+    def test_community_evidence_keeps_change_and_eligibility_separate(self):
+        when = self.data["as_of"]
+        votes = dict(source="easysbc", metric="approval_pct", value=91, sample=123, observed_at=when)
+        self.item("spark-set")["community"] = [votes]
+        detail = review.review(self.data, self.old)["platforms"]["north"]["details"]
+        self.assertEqual(detail["spark-set"]["change"], "unchanged")
+        self.assertEqual(detail["spark-set"]["community"], [votes])
+        self.assertEqual(detail["spark-set"]["buyers"], 15)
+        self.assertNotIn("community", detail["spark-plus"])
+        self.item("spark-reward")["community"] = [
+            dict(source="easysbc", metric="usage_rank", scope="elite-st", value=1, observed_at=when)]
+        self.assertIn("spark-reward", self.board()["hold"])
+
+    def test_bad_community_evidence(self):
+        rank = dict(source="easysbc", metric="trending_rank", value=2, observed_at=self.data["as_of"])
+        for bad in ([], [None], [rank, rank], [dict(rank, value=True)], [dict(rank, value=0)],
+                    [dict(rank, value=2.1)], [dict(rank, metric="usage_rank")],
+                    [dict(rank, source="unknown")], [dict(rank, metric="approval_pct")],
+                    [dict(rank, observed_at="2032-03-08T00:00:00Z")],
+                    [dict(rank, sample=-2)], [dict(rank, url="private-marker")]):
+            with self.subTest(bad=bad), self.assertRaises(review.Invalid):
+                self.item("cedar-flex")["community"] = bad
+                self.board()
+        del self.item("cedar-flex")["community"]
+        self.item("crest")["community"] = [rank]
+        with self.assertRaises(review.Invalid):
+            self.board()
 
     def test_single_buyer_is_exploratory_even_with_cost(self):
         self.item("dune-right")["cost"] = "2.00"

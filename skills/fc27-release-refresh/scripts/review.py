@@ -18,7 +18,17 @@ KINDS = {
 }
 FIELDS = {
     "platform", "id", "kind", "price", "cost", "starts_at", "ends_at",
-    "buyers", "visitors",
+    "buyers", "visitors", "community",
+}
+# Only compare like metrics. None of these observations enter the paid ranking.
+COMMUNITY = {
+    ("futbin", "popular_rank"): ("player",),
+    ("futgg", "trending_rank"): ("player",),
+    ("easysbc", "trending_rank"): ("player", "sbc"),
+    ("easysbc", "usage_rank"): ("player",),
+    ("easysbc", "meta_rating"): ("player",),
+    ("easysbc", "approval_pct"): ("sbc",),
+    ("easysbc", "tactic_score"): ("bundle",),
 }
 HEADER = {"version", "as_of", "unit", "window_hours", "items"}
 ID = re.compile(r"[a-z][a-z0-9_-]{0,47}")
@@ -63,6 +73,43 @@ def instant(value):
 
 def identifier(value):
     return isinstance(value, str) and ID.fullmatch(value)
+
+
+def check_community(item, now):
+    observations = item["community"]
+    require(isinstance(observations, list) and observations, "expected community observations")
+    seen = set()
+    fields = {"source", "metric", "value", "observed_at", "sample", "scope", "window"}
+    for obs in observations:
+        require(isinstance(obs, dict) and obs.keys() <= fields, "invalid community fields")
+        source, metric = obs.get("source"), obs.get("metric")
+        require(identifier(source) and identifier(metric)
+                and item["kind"] in COMMUNITY.get((source, metric), ()), "unsupported community metric")
+        require((source, metric) not in seen, "duplicate community metric")
+        seen.add((source, metric))
+        require(instant(obs.get("observed_at")) <= now, "future observation")
+        for key in ("scope", "window"):
+            if key in obs:
+                require(identifier(obs[key]), "expected community alias")
+        if metric in ("usage_rank", "tactic_score"):
+            require("scope" in obs, "missing cohort or formation")
+        if "sample" in obs:
+            require(type(obs["sample"]) is int and 0 < obs["sample"] <= 10**10, "invalid sample size")
+        value = obs.get("value")
+        if metric.endswith("_rank"):
+            require(type(value) is int and value > 0, "invalid ordinal rank")
+        else:
+            require(type(value) in (int, float) and 0 <= value <= 100, "invalid community score")
+
+
+def add_context(result, observations):
+    result["community"] = observations
+    ranks = {o["source"]: o for o in observations if o["metric"] in ("popular_rank", "trending_rank")}
+    left, right = ranks.get("futbin"), ranks.get("easysbc")
+    if (left and right and left.get("window") and left["window"] == right.get("window")
+            and left.get("scope") == right.get("scope")):
+        result["same_window_ranks"] = dict(window=left["window"], futbin=left["value"],
+                                           easysbc=right["value"])
 
 
 def check_item(item):
@@ -118,6 +165,8 @@ def index(snapshot):
     for number, row in enumerate(rows, 1):
         try:
             check_item(row)
+            if "community" in row:
+                check_community(row, now)
             key = (row["platform"], row["id"])
             require(key not in catalog, "duplicate platform and id")
         except Invalid as exc:
@@ -261,6 +310,10 @@ def inspect(row, catalog, now):
     return result, score
 
 
+def catalog_fields(row):
+    return {k: v for k, v in row.items() if k != "community"}
+
+
 def review(snapshot, previous=None):
     now, catalog = index(snapshot)
     report = {k: snapshot[k] for k in ("as_of", "unit", "window_hours")}
@@ -285,10 +338,12 @@ def review(snapshot, previous=None):
                 result["change"] = "new"
             elif identity(row) != identity(prior):
                 result["change"] = "reissued"
-            elif prior != row or inspect(prior, old, old_time)[0] != result:
+            elif catalog_fields(prior) != catalog_fields(row) or inspect(prior, old, old_time)[0] != result:
                 result["change"] = "updated"
             else:
                 result["change"] = "unchanged"
+        if "community" in row:
+            add_context(result, row["community"])
         board["details"][key] = result
         kind = row["kind"]
         if result["flags"]:
